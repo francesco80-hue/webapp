@@ -414,7 +414,8 @@
     const replaceInput = $("#replaceInput");
     const adminReplaceBtn = $("#adminReplaceBtn");
 
-    let viewMonth = new Date(2026, 10, 1);
+    const now = new Date();
+    let viewMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     let calendarData = {};
     let calendarFailed = false;
     let selectedDate = "";
