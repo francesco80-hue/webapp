@@ -131,6 +131,7 @@
     .status { min-height: 1.5em; text-align: center; overflow-wrap: anywhere; }
     .status.error { color: #a52e26; }
     .status.success { color: #236a3d; }
+    .status.warning { color: #8a5a00; }
     .admin-panel { display: grid; gap: 12px; }
     .admin-meta { padding: 10px; border-radius: 8px; background: #e1f1e5; font-size: .9rem; }
     details.panel > summary { cursor: pointer; font-weight: 800; color: #145c30; }
@@ -1805,12 +1806,20 @@
           }
         );
 
-        await readJson(response);
+        const result = await readJson(response);
 
         clearAudioPreview();
 
-        setStatus("Audio eliminato. Il calendario è stato aggiornato.", "success");
+        if (result.telegram_deleted === false) {
+          setStatus(
+            "La data è stata liberata e l’audio rimosso dal calendario. Telegram non ha consentito di cancellare il vecchio messaggio perché è trascorso il limite di 48 ore: resta solo nel canale privato.",
+            "warning"
+          );
+        } else {
+          setStatus("Audio eliminato da Telegram e dal calendario. La data è di nuovo disponibile per una registrazione.", "success");
+        }
 
+        selectedDate = "";
         await loadCalendar();
 
       } catch (error) {
